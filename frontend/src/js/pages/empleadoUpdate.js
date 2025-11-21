@@ -21,6 +21,22 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
+
+    const offcanvasEl = document.getElementById("offcanvasActualizarEmpleado");
+if (offcanvasEl) {
+  offcanvasEl.addEventListener("hidden.bs.offcanvas", () => {
+    const inputs = formActualizar.querySelectorAll("input, select, textarea");
+    inputs.forEach(input => {
+      input.classList.remove("invalid"); // aquí se quitan las clases rojas
+      const errorMessage = input.nextElementSibling;
+      if (errorMessage && errorMessage.classList.contains("error-message")) {
+        errorMessage.textContent = "";
+        errorMessage.style.visibility = "hidden";
+      }
+    });
+  });
+}
+
   });
 
    

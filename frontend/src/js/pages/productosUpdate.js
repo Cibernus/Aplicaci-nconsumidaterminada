@@ -11,10 +11,35 @@ document.addEventListener("DOMContentLoaded", () => {
   const preview = document.getElementById("previewActualizar");
   const removeBtn = document.getElementById("remove-preview-actualizar");
 
-  // 👉 Flag para saber si se eliminó la imagen
+   const offcanvasEl = document.getElementById("offcanvasActualizarProducto");
+  if (offcanvasEl) {
+    offcanvasEl.addEventListener("hidden.bs.offcanvas", () => {
+      const inputs = formActualizar.querySelectorAll("input, textarea");
+      inputs.forEach(input => {
+        input.classList.remove("invalid"); // 🔴 elimina las clases rojas
+        const errorMessage = input.nextElementSibling;
+        if (errorMessage && errorMessage.classList.contains("error-message")) {
+          errorMessage.textContent = "";
+          errorMessage.style.visibility = "hidden";
+        }
+      });
+
+      inputFile.value = "";
+      inputFile.disabled = false;
+         preview.src = "";
+      preview.style.display = "none";
+      removeBtn.style.display = "none";
+       imagenEliminada = false;
+
+
+    });
+  }
+
+
+  //  Flag para saber si se eliminó la imagen
   let imagenEliminada = false;
 
-  // 👉 Listener permanente para el botón ×
+  //  Listener permanente para el botón ×
   removeBtn.addEventListener("click", (e) => {
     e.preventDefault();
     preview.src = "";
@@ -128,7 +153,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // 3. Armar FormData
     const formData = new FormData();
     formData.append("NombreProducto", capitalizar(nombre));
-    formData.append("Descripcion", capitalizar(descripcion));
+    formData.append("Descripcion",descripcion);
     formData.append("Precio", precio);
     formData.append("Cantidad", cantidad);
 

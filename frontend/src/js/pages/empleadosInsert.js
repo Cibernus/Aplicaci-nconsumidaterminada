@@ -15,6 +15,25 @@ function inicializarEventos() {
     input.addEventListener("input", manejarInput); 
   });
 
+
+   const offcanvasEl = document.getElementById("offcanvasAgregarEmpleado");
+  if (offcanvasEl) {
+    offcanvasEl.addEventListener("hidden.bs.offcanvas", () => {
+      formulario.reset();
+
+       const inputs = formulario.querySelectorAll("input, select, textarea");
+    inputs.forEach(input => {
+      input.classList.remove("invalid");
+      const errorMessage = input.nextElementSibling;
+      if (errorMessage && errorMessage.classList.contains("error-message")) {
+        errorMessage.textContent = "";
+        errorMessage.style.visibility = "hidden";
+      }
+    });
+
+    });
+  }
+
 }
 
 // Función para capitalizar nombres y apellidos

@@ -126,7 +126,7 @@ async function manejarSubmitProducto(event) {
   formData.append("NombreProducto", capitalizar(nombreProducto));
   formData.append("Cantidad", cantidad);
   formData.append("Precio", precio);
-  formData.append("Descripcion", capitalizar(descripcion));
+  formData.append("Descripcion",descripcion);
   formData.append("Imagen", archivoImagen);
 
   try {
